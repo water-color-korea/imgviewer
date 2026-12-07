@@ -2,7 +2,14 @@
 
 반디뷰처럼 빠르고 가벼운 윈도우용 사진·만화 뷰어입니다.
 
-## 처음 실행
+## 다운로드
+
+- **[설치 파일 받기 (ImageViewer_Setup_1.0.0.exe, 62MB)](https://github.com/water-color-korea/imgviewer/raw/main/download/ImageViewer_Setup_1.0.0.exe)** — 더블클릭 → 설치 (관리자 권한 필요 없음)
+- **[포터블 받기 (ImageViewer_Portable_1.0.0.zip, 51MB)](https://github.com/water-color-korea/imgviewer/raw/main/download/ImageViewer_Portable_1.0.0.zip)** — 압축 풀고 ImageViewer.exe 실행
+
+처음 실행할 때 'Windows의 PC 보호' 창이 뜨면 **추가 정보 → 실행**을 누르세요.
+
+## 직접 실행 (개발용)
 
 1. 이 폴더에서 **start.bat** 더블클릭 (처음 한 번은 필요한 것을 설치하느라 1~3분 걸림)
 2. 사진을 창에 끌어다 놓거나 `Ctrl+O` 로 엽니다.
