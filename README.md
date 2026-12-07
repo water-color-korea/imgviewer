@@ -1,11 +1,13 @@
 # 이미지 뷰어
 
+**블루로켓(전종근) 개발** · 최신 버전 1.0.1
+
 반디뷰처럼 빠르고 가벼운 윈도우용 사진·만화 뷰어입니다.
 
 ## 다운로드
 
-- **[설치 파일 받기 (ImageViewer_Setup_1.0.0.exe, 62MB)](https://github.com/water-color-korea/imgviewer/raw/main/download/ImageViewer_Setup_1.0.0.exe)** — 더블클릭 → 설치 (관리자 권한 필요 없음)
-- **[포터블 받기 (ImageViewer_Portable_1.0.0.zip, 51MB)](https://github.com/water-color-korea/imgviewer/raw/main/download/ImageViewer_Portable_1.0.0.zip)** — 압축 풀고 ImageViewer.exe 실행
+- **[설치 파일 받기 (ImageViewer_Setup.exe, 62MB)](https://github.com/water-color-korea/imgviewer/raw/main/download/ImageViewer_Setup.exe)** — 더블클릭 → 설치 (관리자 권한 필요 없음)
+- **[포터블 받기 (ImageViewer_Portable.zip, 51MB)](https://github.com/water-color-korea/imgviewer/raw/main/download/ImageViewer_Portable.zip)** — 압축 풀고 ImageViewer.exe 실행
 
 처음 실행할 때 'Windows의 PC 보호' 창이 뜨면 **추가 정보 → 실행**을 누르세요.
 
