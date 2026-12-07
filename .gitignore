@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 *.spec
 error.log
+release/
+installer/app.zip
+installer/_version.py
+version_info_build.txt
