@@ -30,6 +30,7 @@ class Canvas(QWidget):
         self._drag = None
         self.error_text = ""
         self.hint_text = "이미지를 끌어다 놓거나 Ctrl+O 로 여세요"
+        self.logo = None          # 시작 화면 로고 (QPixmap)
         self._osd = ""
         self._osd_timer = QTimer(self, singleShot=True, timeout=self._clear_osd)
 
@@ -203,11 +204,14 @@ class Canvas(QWidget):
         p = QPainter(self)
         p.fillRect(self.rect(), self.bg)
         if self.pix.isNull():
-            p.setPen(QColor("#8a8a8f"))
-            f = QFont(self.font())
-            f.setPointSize(13)
-            p.setFont(f)
-            p.drawText(self.rect(), Qt.AlignCenter, self.error_text or self.hint_text)
+            if self.error_text:
+                p.setPen(QColor("#8a8a8f"))
+                f = QFont(self.font())
+                f.setPointSize(13)
+                p.setFont(f)
+                p.drawText(self.rect(), Qt.AlignCenter, self.error_text)
+            else:
+                self._draw_welcome(p)
         else:
             dw, dh = self._disp_size()
             x = (self.width() - dw) / 2 + self.off.x()
@@ -228,6 +232,32 @@ class Canvas(QWidget):
         if self._osd:
             self._draw_osd(p)
         p.end()
+
+    def _draw_welcome(self, p):
+        """처음 화면: 로고 + 이름 + 만든 이"""
+        from . import CREDIT, __version__
+        p.setRenderHint(QPainter.Antialiasing)
+        p.setRenderHint(QPainter.SmoothPixmapTransform)
+        cx, cy = self.width() / 2, self.height() / 2
+        if self.logo is not None and not self.logo.isNull():
+            p.drawPixmap(QRectF(cx - 48, cy - 130, 96, 96), self.logo, QRectF(self.logo.rect()))
+        f = QFont(self.font())
+        f.setPointSize(20)
+        f.setBold(True)
+        p.setFont(f)
+        p.setPen(QColor("#f2f2f5"))
+        p.drawText(QRectF(0, cy - 26, self.width(), 40), Qt.AlignCenter, "이미지 뷰어")
+        f.setPointSize(11)
+        f.setBold(False)
+        p.setFont(f)
+        p.setPen(QColor("#8a8a8f"))
+        p.drawText(QRectF(0, cy + 18, self.width(), 26), Qt.AlignCenter, self.hint_text)
+        f.setPointSize(10)
+        f.setBold(True)
+        p.setFont(f)
+        p.setPen(QColor("#5b8ff0"))
+        p.drawText(QRectF(0, self.height() - 46, self.width(), 24), Qt.AlignCenter,
+                   f"{CREDIT}  ·  v{__version__}")
 
     def _draw_osd(self, p):
         f = QFont(self.font())

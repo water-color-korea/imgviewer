@@ -96,7 +96,7 @@ def register_associations():
 
     cap = rf"Software\{APP_ID}\Capabilities"
     setv(cap, "ApplicationName", APP_NAME)
-    setv(cap, "ApplicationDescription", "빠르고 가벼운 이미지·만화 뷰어")
+    setv(cap, "ApplicationDescription", "빠르고 가벼운 이미지·만화 뷰어 - 블루로켓(전종근) 개발")
     if icon:
         setv(cap, "ApplicationIcon", icon)
     for ext in ASSOC_EXTS:

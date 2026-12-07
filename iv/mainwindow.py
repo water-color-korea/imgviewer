@@ -49,6 +49,8 @@ class MainWindow(QMainWindow):
         self.canvas = Canvas()
         self.canvas.upscale_small = s.value("upscale_small", False, bool)
         self.canvas.mode = s.value("fit_mode", "fit")
+        if ic:
+            self.canvas.logo = QIcon(ic).pixmap(256, 256)
         self.web = WebtoonView()
         self.stack = QStackedWidget()
         self.stack.addWidget(self.canvas)
@@ -61,7 +63,7 @@ class MainWindow(QMainWindow):
         lay.addWidget(self.stack, 1)
         lay.addWidget(self.thumbs)
         self.setCentralWidget(central)
-        self.thumbs.setVisible(s.value("thumbs", True, bool))
+        self.thumbs.setVisible(False)  # 이미지를 열면 보임
 
         self.lbl_pos = QLabel()
         self.lbl_info = QLabel()
@@ -71,6 +73,10 @@ class MainWindow(QMainWindow):
             self.statusBar().addWidget(w)
         self.statusBar().addPermanentWidget(self.lbl_mode)
         self.statusBar().addPermanentWidget(self.lbl_zoom)
+        from . import CREDIT
+        self.lbl_credit = QLabel(CREDIT)
+        self.lbl_credit.setStyleSheet("color:#5b8ff0;font-weight:bold")
+        self.statusBar().addPermanentWidget(self.lbl_credit)
         self.statusBar().setSizeGripEnabled(False)
 
         self.slide_timer = QTimer(self, timeout=self._slide_next)
@@ -151,7 +157,7 @@ class MainWindow(QMainWindow):
         self.a_full = A("전체 화면", self.toggle_fullscreen, ["Return", "F11"])
         self.a_esc = A("전체 화면 해제 / 닫기", self.escape, ["Esc"])
         self.a_thumbs = A("썸네일 줄 보이기", self._set_thumbs, ["T"], checkable=True,
-                          checked=self.thumbs.isVisible())
+                          checked=self.settings.value("thumbs", True, bool))
         self.a_two = A("두 쪽 보기 (만화책)", self._set_two_page, ["D"], checkable=True,
                        checked=self.two_page)
         self.a_rtl = A("오른쪽부터 읽기 (일본 만화)", self._set_rtl, ["Ctrl+D"], checkable=True,
@@ -164,6 +170,7 @@ class MainWindow(QMainWindow):
         self.a_register = A("윈도우 연결 프로그램으로 등록…", self.register_assoc)
         self.a_unregister = A("연결 프로그램 등록 해제", self.unregister_assoc)
         self.a_keys = A("단축키 보기", self.show_keys, ["F1"])
+        self.a_about = A("프로그램 정보", self.show_about)
 
     def _build_menus(self):
         mb = self.menuBar()
@@ -210,7 +217,7 @@ class MainWindow(QMainWindow):
         m.addActions([self.a_rot_r, self.a_rot_l, self.a_flip])
 
         m = mb.addMenu("도움말(&H)")
-        m.addActions([self.a_keys])
+        m.addActions([self.a_keys, self.a_about])
         m.addSeparator()
         m.addActions([self.a_register, self.a_unregister])
 
@@ -270,6 +277,8 @@ class MainWindow(QMainWindow):
         if src.entries and from_end:
             self.index = len(src.entries) - 1
         self.thumbs.set_source(src)
+        if not self.isFullScreen():
+            self.thumbs.setVisible(self.a_thumbs.isChecked())
         if not src.entries:
             self._stop_movie()
             self.canvas.set_error(f"'{src.title}' 에 볼 수 있는 이미지가 없습니다")
@@ -593,7 +602,7 @@ class MainWindow(QMainWindow):
 
     def _set_thumbs(self, on):
         self.settings.setValue("thumbs", on)
-        if not self.isFullScreen():
+        if not self.isFullScreen() and self.source is not None:
             self.thumbs.setVisible(on)
 
     def _set_two_page(self, on):
@@ -672,7 +681,7 @@ class MainWindow(QMainWindow):
     def _leave_fullscreen(self):
         self.menuBar().show()
         self.statusBar().show()
-        self.thumbs.setVisible(self.a_thumbs.isChecked())
+        self.thumbs.setVisible(self.a_thumbs.isChecked() and self.source is not None)
         self.canvas.bg = QColor("#1b1b1d")
         if getattr(self, "_was_max", False):
             self.showMaximized()
@@ -843,6 +852,22 @@ class MainWindow(QMainWindow):
     def unregister_assoc(self):
         winutil.unregister_associations()
         QMessageBox.information(self, "등록 해제", "연결 프로그램 등록을 해제했습니다.")
+
+    def show_about(self):
+        from . import CREDIT, HOMEPAGE, __version__
+        box = QMessageBox(self)
+        box.setWindowTitle("프로그램 정보")
+        ic = winutil.icon_path()
+        if ic:
+            box.setIconPixmap(QIcon(ic).pixmap(72, 72))
+        box.setTextFormat(Qt.RichText)
+        box.setText(f"<h2 style='margin:0'>이미지 뷰어</h2>"
+                    f"<p>버전 {__version__}</p>"
+                    f"<p style='font-size:13pt;color:#2f6fde'><b>{CREDIT}</b></p>"
+                    f"<p>빠르고 가벼운 사진·만화 뷰어</p>"
+                    f"<p><a href='{HOMEPAGE}'>{HOMEPAGE}</a></p>")
+        box.setStyleSheet("QLabel{color:#e6e6ea} QMessageBox{background:#26262b}")
+        box.exec()
 
     def show_keys(self):
         QMessageBox.information(self, "단축키", KEY_HELP)

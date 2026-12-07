@@ -19,7 +19,7 @@ try:
     from _version import VERSION
 except Exception:
     VERSION = "1.0.0"
-PUBLISHER = "water-color-korea"
+PUBLISHER = "블루로켓(전종근)"
 UNINST_KEY = rf"Software\Microsoft\Windows\CurrentVersion\Uninstall\{APP_ID}"
 NO_WINDOW = 0x08000000
 
@@ -140,11 +140,13 @@ class Installer(tk.Tk):
         self.status = tk.Label(self, text="", font=font, bg="white", fg="#555")
         self.status.grid(row=8, column=0, columnspan=2, sticky="w")
         btns = tk.Frame(self, bg="white")
-        btns.grid(row=9, column=0, columnspan=2, sticky="e", pady=(12, 0))
+        btns.grid(row=9, column=0, columnspan=2, sticky="we", pady=(12, 0))
+        tk.Label(btns, text="블루로켓(전종근) 개발", font=("Malgun Gothic", 10, "bold"), bg="white",
+                 fg="#2f6fde").pack(side="left")
         self.btn = tk.Button(btns, text="설치", width=12, font=font, bg="#2f6fde", fg="white",
                              activebackground="#2559b5", activeforeground="white", command=self.start)
-        self.btn.pack(side="left")
-        tk.Button(btns, text="취소", width=10, font=font, command=self.destroy).pack(side="left", padx=(6, 0))
+        tk.Button(btns, text="취소", width=10, font=font, command=self.destroy).pack(side="right", padx=(6, 0))
+        self.btn.pack(side="right")
 
     def browse(self):
         d = filedialog.askdirectory(initialdir=os.path.dirname(self.path.get()))
