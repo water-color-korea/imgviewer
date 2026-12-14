@@ -6,8 +6,8 @@
 
 ## 다운로드
 
-- **[설치 파일 받기 (ImageViewer_Setup.exe, 62MB)](https://github.com/water-color-korea/imgviewer/releases/latest/download/ImageViewer_Setup.exe)** — 더블클릭 → 설치 (관리자 권한 필요 없음)
-- **[포터블 받기 (ImageViewer_Portable.zip, 51MB)](https://github.com/water-color-korea/imgviewer/releases/latest/download/ImageViewer_Portable.zip)** — 압축 풀고 ImageViewer.exe 실행
+- **[설치 파일 받기 (ImageViewer_Setup.exe, 약 53MB)](https://github.com/water-color-korea/imgviewer/releases/latest/download/ImageViewer_Setup.exe)** — 더블클릭 → 설치 (관리자 권한 필요 없음)
+- **[포터블 받기 (ImageViewer_Portable.zip, 약 42MB)](https://github.com/water-color-korea/imgviewer/releases/latest/download/ImageViewer_Portable.zip)** — 압축 풀고 ImageViewer.exe 실행
 
 처음 실행할 때 'Windows의 PC 보호' 창이 뜨면 **추가 정보 → 실행**을 누르세요.
 
