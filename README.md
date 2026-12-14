@@ -6,10 +6,12 @@
 
 ## 다운로드
 
-- **[설치 파일 받기 (ImageViewer_Setup.exe, 62MB)](https://github.com/water-color-korea/imgviewer/raw/main/download/ImageViewer_Setup.exe)** — 더블클릭 → 설치 (관리자 권한 필요 없음)
-- **[포터블 받기 (ImageViewer_Portable.zip, 51MB)](https://github.com/water-color-korea/imgviewer/raw/main/download/ImageViewer_Portable.zip)** — 압축 풀고 ImageViewer.exe 실행
+- **[설치 파일 받기 (ImageViewer_Setup.exe, 62MB)](https://github.com/water-color-korea/imgviewer/releases/latest/download/ImageViewer_Setup.exe)** — 더블클릭 → 설치 (관리자 권한 필요 없음)
+- **[포터블 받기 (ImageViewer_Portable.zip, 51MB)](https://github.com/water-color-korea/imgviewer/releases/latest/download/ImageViewer_Portable.zip)** — 압축 풀고 ImageViewer.exe 실행
 
 처음 실행할 때 'Windows의 PC 보호' 창이 뜨면 **추가 정보 → 실행**을 누르세요.
+
+> 위 주소는 항상 **최신 버전**을 받습니다. 코드를 고쳐 GitHub에 올리면 GitHub가 자동으로 설치 파일·포터블을 새로 만들어 올려 줍니다(10분쯤 걸림).
 
 ## 직접 실행 (개발용)
 
@@ -62,7 +64,7 @@
   - 시작 메뉴·바탕화면 바로가기, 사진 '연결 프로그램' 등록, 제어판 '앱 제거' 등록까지 해 줍니다.
 - `이미지뷰어_포터블_버전.zip` — 설치 없이 압축만 풀어 `ImageViewer.exe` 실행
 
-버전을 올릴 때는 `iv/__init__.py` 의 `__version__` 을 바꾸고 build.bat 을 다시 실행하세요.
+버전을 올릴 때는 `iv/__init__.py` 의 `__version__` 을 바꾸세요. GitHub에 올리면 자동으로 새 설치 파일이 만들어져 위 다운로드 주소로 받아집니다. (내 PC에서 직접 만들 때만 build.bat)
 
 ## 사진 더블클릭으로 바로 열리게 하기
 

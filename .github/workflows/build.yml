@@ -1,0 +1,53 @@
+name: 설치 파일 만들기
+
+# 코드를 GitHub에 올리면 자동으로 설치 파일·포터블을 만들어 Releases 최신 버전으로 올립니다.
+# 받는 주소(항상 최신):
+#   https://github.com/water-color-korea/imgviewer/releases/latest/download/ImageViewer_Setup.exe
+#   https://github.com/water-color-korea/imgviewer/releases/latest/download/ImageViewer_Portable.zip
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'download/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 패키지 설치
+        run: python -m pip install -r requirements.txt pyinstaller
+      - name: 설치 파일·포터블 만들기
+        run: python build_release.py
+      - name: 버전 읽기 · 파일 이름 정리
+        id: ver
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path iv/__init__.py -Pattern '__version__ = "(.+?)"').Matches[0].Groups[1].Value
+          "version=$v" >> $env:GITHUB_OUTPUT
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item (Get-ChildItem release -Filter *.exe | Select-Object -First 1).FullName out/ImageViewer_Setup.exe
+          Copy-Item (Get-ChildItem release -Filter *.zip | Select-Object -First 1).FullName out/ImageViewer_Portable.zip
+          Get-ChildItem out
+      - name: Releases 에 올리기
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}-${{ github.run_number }}
+          name: "이미지 뷰어 ${{ steps.ver.outputs.version }} (빌드 ${{ github.run_number }})"
+          body: |
+            - ImageViewer_Setup.exe : 더블클릭 → 설치 (관리자 권한 필요 없음)
+            - ImageViewer_Portable.zip : 설치 없이 압축 풀고 ImageViewer.exe 실행
+            처음 실행할 때 'Windows의 PC 보호' 창이 뜨면 추가 정보 → 실행 · 블루로켓(전종근) 개발
+          files: |
+            out/ImageViewer_Setup.exe
+            out/ImageViewer_Portable.zip
+          make_latest: true
